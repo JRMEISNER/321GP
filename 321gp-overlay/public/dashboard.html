@@ -1,0 +1,128 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>321GP Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body{ width:auto; height:auto; background:#0a0c10; color:#fff; }
+    .dashWrap{ max-width:1100px; margin:30px auto; padding:0 18px; }
+    .card{ background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.10); border-radius:18px; padding:18px; box-shadow:0 16px 50px rgba(0,0,0,0.45); margin-bottom:16px;}
+    .row{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    label{ display:block; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:rgba(255,255,255,0.65); font-size:12px; margin-bottom:8px;}
+    input, select{ width:100%; padding:14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.05); color:#fff; font-weight:800; outline:none;}
+    .btnRow{ display:flex; gap:10px; flex-wrap:wrap; }
+    .btn{ cursor:pointer; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.06); color:#fff; font-weight:900; letter-spacing:0.06em; text-transform:uppercase; }
+    .btn.red{ border-color: rgba(255,46,46,0.45); background: rgba(255,46,46,0.14); }
+    .btn.green{ border-color: rgba(0,225,139,0.45); background: rgba(0,225,139,0.12); }
+    .small{ color:rgba(255,255,255,0.62); font-weight:700; margin-top:8px; }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div class="dashWrap">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div style="font-weight:900; letter-spacing:0.10em; text-transform:uppercase;">321GP Control Dashboard</div>
+        <div class="small">Overlay link: <span class="mono" id="overlayUrl"></span></div>
+      </div>
+      <div class="small" id="status">Connecting…</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <label>Control Key</label>
+          <input id="key" placeholder="Paste CONTROL_KEY here" />
+          <div class="small">This must match your host environment variable <span class="mono">CONTROL_KEY</span>.</div>
+        </div>
+        <div>
+          <label>Round</label>
+          <select id="round">
+            <option>Top 32</option>
+            <option>Top 16</option>
+            <option>Top 8</option>
+            <option>Final 4</option>
+            <option>Final</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <label>Driver A Name</label>
+          <input id="driverAName" />
+        </div>
+        <div>
+          <label>Driver B Name</label>
+          <input id="driverBName" />
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <div>
+          <label>Driver A Image URL (optional)</label>
+          <input id="driverAImg" placeholder="https://..." />
+        </div>
+        <div>
+          <label>Driver B Image URL (optional)</label>
+          <input id="driverBImg" placeholder="https://..." />
+        </div>
+      </div>
+
+      <div class="small">Tip: use hosted image URLs (Discord CDN, Imgur, your site). Transparent PNGs work great.</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <label>Judge 1 Name</label>
+          <input id="j1name" />
+          <div class="btnRow" style="margin-top:10px;">
+            <button class="btn" data-j="0" data-v="A">Driver A</button>
+            <button class="btn red" data-j="0" data-v="OMT">OMT</button>
+            <button class="btn" data-j="0" data-v="B">Driver B</button>
+          </div>
+        </div>
+
+        <div>
+          <label>Judge 2 Name</label>
+          <input id="j2name" />
+          <div class="btnRow" style="margin-top:10px;">
+            <button class="btn" data-j="1" data-v="A">Driver A</button>
+            <button class="btn red" data-j="1" data-v="OMT">OMT</button>
+            <button class="btn" data-j="1" data-v="B">Driver B</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <div>
+          <label>Judge 3 Name</label>
+          <input id="j3name" />
+          <div class="btnRow" style="margin-top:10px;">
+            <button class="btn" data-j="2" data-v="A">Driver A</button>
+            <button class="btn red" data-j="2" data-v="OMT">OMT</button>
+            <button class="btn" data-j="2" data-v="B">Driver B</button>
+          </div>
+        </div>
+
+        <div>
+          <label>Controls</label>
+          <div class="btnRow">
+            <button class="btn green" id="applyAll">Apply Names + Drivers</button>
+            <button class="btn" id="resetVotes">Reset Votes</button>
+          </div>
+          <div class="small">Apply pushes text + images instantly. Votes update instantly per click.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/dashboard.js"></script>
+</body>
+</html>

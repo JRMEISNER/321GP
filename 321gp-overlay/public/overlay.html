@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=2560, initial-scale=1" />
+  <title>321GP Overlay</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="overlay">
+  <div class="frame">
+    <div class="topbar">
+      <div class="brand">321GP</div>
+      <div class="round" id="roundText">Top 32</div>
+    </div>
+
+    <div class="drivers">
+      <div class="driver left">
+        <div class="img" id="imgA" aria-hidden="true"></div>
+        <div class="name" id="nameA">Driver A</div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="driver right">
+        <div class="img" id="imgB" aria-hidden="true"></div>
+        <div class="name" id="nameB">Driver B</div>
+      </div>
+    </div>
+
+    <div class="judges">
+      <div class="judge" id="j0">
+        <div class="jname" id="jn0">Judge 1</div>
+        <div class="choices">
+          <div class="chip" data-v="A">DRIVER A</div>
+          <div class="chip" data-v="OMT">OMT</div>
+          <div class="chip" data-v="B">DRIVER B</div>
+        </div>
+      </div>
+
+      <div class="judge" id="j1">
+        <div class="jname" id="jn1">Judge 2</div>
+        <div class="choices">
+          <div class="chip" data-v="A">DRIVER A</div>
+          <div class="chip" data-v="OMT">OMT</div>
+          <div class="chip" data-v="B">DRIVER B</div>
+        </div>
+      </div>
+
+      <div class="judge" id="j2">
+        <div class="jname" id="jn2">Judge 3</div>
+        <div class="choices">
+          <div class="chip" data-v="A">DRIVER A</div>
+          <div class="chip" data-v="OMT">OMT</div>
+          <div class="chip" data-v="B">DRIVER B</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="hint" id="hint">Live • 321GP</div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/overlay.js"></script>
+</body>
+</html>
